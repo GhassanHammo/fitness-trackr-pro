@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext";
-import { usePage } from "../layout/PageContext";
+//import { usePage } from "../layout/PageContext";
+import { Outlet } from "react-router";
 
 /** A form that allows users to log into an existing account. */
 export default function Login() {
   const { login } = useAuth();
-  const { setPage } = usePage();
+  //const { setPage } = usePage();
 
   const [error, setError] = useState(null);
 
@@ -14,7 +15,7 @@ export default function Login() {
     const password = formData.get("password");
     try {
       await login({ username, password });
-      setPage("activities");
+      Outlet("activities");
     } catch (e) {
       setError(e.message);
     }
@@ -35,7 +36,7 @@ export default function Login() {
         <button>Login</button>
         {error && <output>{error}</output>}
       </form>
-      <a onClick={() => setPage("register")}>Need an account? Register here.</a>
+      <a onClick={() => Outlet("register")}>Need an account? Register here.</a>
     </>
   );
 }
